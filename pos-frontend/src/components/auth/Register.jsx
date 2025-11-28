@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { useMutation } from "@tanstack/react-query";
+import { register } from "../../https/index";
 import { enqueueSnackbar } from "notistack";
 
 const Register = ({ setIsRegister }) => {
@@ -20,17 +20,8 @@ const Register = ({ setIsRegister }) => {
     setFormData({ ...formData, role: selectedRole });
   };
 
-  // Axios instance using env variable
-  const API = axios.create({
-    baseURL: import.meta.env.VITE_BACKEND_URL, // http://localhost:3000/api
-    withCredentials: true,
-    headers: { "Content-Type": "application/json" },
-  });
-
-  const registerUser = (data) => API.post("/user/register", data); // backend route
-
   const registerMutation = useMutation({
-    mutationFn: (reqData) => registerUser(reqData),
+    mutationFn: (reqData) => register(reqData),
     onSuccess: (res) => {
       const { data } = res;
       enqueueSnackbar(data.message || "Registration successful!", {
